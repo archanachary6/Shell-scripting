@@ -31,9 +31,9 @@ if [ $? -ne 0 ]; then
     dnf install $package -y &>> $logs_file
     validate $? "Installing ${package}"
     else
-    echo -e "${B}${package} is already installed${N}" | tee -a
+    echo -e "${B}${package} is already installed${N}" | tee -a $logs_file
     fi
 done
 echo -e "${B}Completed....... $(date +"%F %T")${N}" &>> $logs_file
 
-
+echo "this is a test message" | tee -a $logs_file
